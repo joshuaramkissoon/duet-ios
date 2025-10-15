@@ -314,7 +314,9 @@ struct ActivityHistoryCard: View {
                     user_id: updatedActivity.user_id,
                     user_name: updatedActivity.user_name,
                     created_at: updatedActivity.created_at,
-                    isPublic: isPublic
+                    isPublic: isPublic,
+                latitude: updatedActivity.latitude,
+                longitude: updatedActivity.longitude
                 )
                 localActivity = updatedActivity
                 print("🔄 Updated visibility for idea \(ideaId) in ActivityHistoryCard: \(isPublic ? "Public" : "Private")")
@@ -442,6 +444,6 @@ struct RoundedCorner: Shape {
         tags: [Tag(title: "Romantic", icon: "heart.fill"), Tag(title: "relaxing", icon: "moon"), Tag(title: "nature", icon: "leaf")],
         suggested_itinerary: []
     )
-    ActivityHistoryCard(activity: DateIdeaResponse(id: "", summary: mockDateIdea, title: mockDateIdea.title, description: "desc", thumbnail_b64: nil, thumbnail_url: nil, video_url: nil, videoMetadata: VideoMetadata(ratio_width: 16, ratio_height: 9), original_source_url: nil, user_id: nil, user_name: nil, created_at: nil, isPublic: true))
+    ActivityHistoryCard(activity: DateIdeaResponse(id: "", summary: mockDateIdea, title: mockDateIdea.title, description: "desc", thumbnail_b64: nil, thumbnail_url: nil, video_url: nil, videoMetadata: VideoMetadata(ratio_width: 16, ratio_height: 9), original_source_url: nil, user_id: nil, user_name: nil, created_at: nil, isPublic: true, latitude: nil, longitude: nil))
         .environmentObject(ToastManager())
 }

@@ -125,11 +125,33 @@ struct DuetApp: App {
                         // Force refresh current user data to ensure we have latest player_level
                         if authVM.state == .authenticated {
                             authVM.forceRefreshCurrentUser()
-                            
+
                             // Initialize MyLibraryViewModel with current user
                             if let userId = authVM.user?.uid {
                                 myLibraryVM.setAuthorId(userId)
                                 myLibraryVM.backgroundLoadUserIdeas()
+                            }
+
+                            // Start background geocoding for map view after library loads
+                            Task.detached(priority: .utility) {
+                                // Wait for library to actually load ideas
+                                var attempts = 0
+                                while attempts < 20 { // Max 10 seconds
+                                    try? await Task.sleep(nanoseconds: 500_000_000) // 0.5 seconds
+                                    attempts += 1
+
+                                    let ideaCount = await myLibraryVM.userIdeas.count
+                                    if ideaCount > 0 {
+                                        print("📍 DuetApp: Library loaded with \(ideaCount) ideas, starting background geocoding")
+                                        let ideas = await myLibraryVM.userIdeas
+                                        await GeocodeService.shared.geocodeLocations(for: ideas)
+                                        break
+                                    }
+                                }
+
+                                if attempts >= 20 {
+                                    print("⚠️ DuetApp: No ideas loaded after 10 seconds, skipping background geocoding")
+                                }
                             }
                         }
                     }

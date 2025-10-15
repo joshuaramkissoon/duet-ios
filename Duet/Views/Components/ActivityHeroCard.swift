@@ -306,10 +306,12 @@ struct ActivityHeroCard: View {
         user_id: "user-123",
         user_name: "Chef Mario",
         created_at: Float(Date().timeIntervalSince1970 - 3600), // 1 hour ago
-        isPublic: true
+        isPublic: true,
+        latitude: nil,
+        longitude: nil
     )
-    
-    return ActivityHeroCard(activity: mockRecipeActivity)
+
+    ActivityHeroCard(activity: mockRecipeActivity)
         .padding()
         .withAppBackground()
 }
@@ -346,10 +348,12 @@ struct ActivityHeroCard: View {
         user_id: "user-456",
         user_name: "Sarah Johnson",
         created_at: Float(Date().timeIntervalSince1970 - 7200), // 2 hours ago
-        isPublic: true
+        isPublic: true,
+        latitude: nil,
+        longitude: nil
     )
-    
-    return ActivityHeroCard(activity: mockDateActivity)
+
+    ActivityHeroCard(activity: mockDateActivity)
         .padding()
         .withAppBackground()
 } 

@@ -148,12 +148,14 @@ class ExploreViewModel: ObservableObject {
                 user_id: updatedActivity.user_id,
                 user_name: updatedActivity.user_name,
                 created_at: updatedActivity.created_at,
-                isPublic: isPublic
+                isPublic: isPublic,
+                latitude: updatedActivity.latitude,
+                longitude: updatedActivity.longitude
             )
             feedItems[index] = updatedActivity
             print("🔄 ExploreViewModel: Updated visibility for idea \(ideaId): \(isPublic ? "Public" : "Private")")
         }
-        
+
         // Update in search results array if it exists there too
         if let searchIndex = searchResults.firstIndex(where: { $0.id == ideaId }) {
             var updatedActivity = searchResults[searchIndex]
@@ -170,7 +172,9 @@ class ExploreViewModel: ObservableObject {
                 user_id: updatedActivity.user_id,
                 user_name: updatedActivity.user_name,
                 created_at: updatedActivity.created_at,
-                isPublic: isPublic
+                isPublic: isPublic,
+                latitude: updatedActivity.latitude,
+                longitude: updatedActivity.longitude
             )
             searchResults[searchIndex] = updatedActivity
         }

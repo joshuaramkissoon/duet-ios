@@ -85,7 +85,9 @@ struct BrowseModeView: View {
     let isSearchFocused: FocusState<Bool>.Binding
     let keyboardHeight: CGFloat
     let onVideoTap: (DateIdeaResponse, Int) -> Void
-    
+    @State private var navigateToMap = false
+    @EnvironmentObject private var myLibraryVM: MyLibraryViewModel
+
     var body: some View {
         ScrollViewReader { proxy in
             ScrollView {
@@ -93,7 +95,14 @@ struct BrowseModeView: View {
                     // Always show search section
                         searchSection
                             .id("searchSection")
-                    
+
+                    // Map View Launch Card
+                    if !viewModel.isSearchActive {
+                        MapViewLaunchCard(navigateToMap: $navigateToMap)
+                            .padding(.horizontal, 20)
+                            .transition(.opacity.combined(with: .scale(scale: 0.95)))
+                    }
+
                     // Content
                     if viewModel.isLoading && (viewModel.isSearchActive ? viewModel.searchResults.isEmpty : viewModel.feedItems.isEmpty) {
                         loadingContent
@@ -115,6 +124,9 @@ struct BrowseModeView: View {
                 if keyboardHeight == 0 {
                     viewModel.refresh()
                 }
+            }
+            .navigationDestination(isPresented: $navigateToMap) {
+                SavedIdeasMapView()
             }
         }
     }
@@ -467,7 +479,9 @@ struct ExploreCard: View {
                         user_id: updatedActivity.user_id,
                         user_name: updatedActivity.user_name,
                         created_at: updatedActivity.created_at,
-                        isPublic: isPublic
+                        isPublic: isPublic,
+                latitude: updatedActivity.latitude,
+                longitude: updatedActivity.longitude
                     )
                     localActivity = updatedActivity
                     print("🔄 Updated visibility for idea \(ideaId) in ExploreCard: \(isPublic ? "Public" : "Private")")
@@ -810,7 +824,7 @@ struct PresetQueryCard: View {
 struct PresetQueryCardsSection: View {
     let presetQueries: [String]
     let onQueryTap: (String) -> Void
-    
+
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Popular searches")
@@ -818,7 +832,7 @@ struct PresetQueryCardsSection: View {
                     .fontWeight(.semibold)
                 .foregroundColor(.primary)
                 .padding(.horizontal, 4)
-            
+
             LazyVGrid(columns: [
                 GridItem(.flexible(), spacing: 8),
                 GridItem(.flexible(), spacing: 8)
@@ -830,5 +844,77 @@ struct PresetQueryCardsSection: View {
                 }
             }
         }
+    }
+}
+
+// MARK: - Map View Launch Card
+
+struct MapViewLaunchCard: View {
+    @Binding var navigateToMap: Bool
+    @EnvironmentObject private var myLibraryVM: MyLibraryViewModel
+
+    var body: some View {
+        Button(action: {
+            HapticFeedbacks.soft()
+            navigateToMap = true
+        }) {
+            HStack(spacing: 16) {
+                // Icon section with gradient
+                ZStack {
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .fill(
+                            LinearGradient(
+                                colors: [Color.appPrimary, Color.appSecondary],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+                        .frame(width: 70, height: 70)
+
+                    Image(systemName: "map.fill")
+                        .font(.system(size: 32))
+                        .foregroundColor(.white)
+                }
+                .shadow(color: Color.appPrimary.opacity(0.3), radius: 8, x: 0, y: 4)
+
+                // Text content
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Explore Saved Ideas")
+                        .font(.headline)
+                        .fontWeight(.bold)
+                        .foregroundColor(.primary)
+
+                    Text("View your \(myLibraryVM.totalUserIdeas) saved ideas on a map")
+                        .font(.subheadline)
+                        .foregroundColor(.secondary)
+                        .lineLimit(2)
+                }
+
+                Spacer()
+
+                // Arrow indicator
+                Image(systemName: "arrow.right")
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundColor(.appPrimary)
+            }
+            .padding(20)
+            .background(
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .fill(Color.adaptiveCardBackground)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 20, style: .continuous)
+                            .stroke(
+                                LinearGradient(
+                                    colors: [Color.appPrimary.opacity(0.3), Color.appSecondary.opacity(0.3)],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                ),
+                                lineWidth: 1.5
+                            )
+                    )
+            )
+            .shadow(color: Color.black.opacity(0.08), radius: 12, x: 0, y: 4)
+        }
+        .buttonStyle(.plain)
     }
 }

@@ -305,7 +305,9 @@ class DateIdeaViewModel: ObservableObject {
                             user_id: response.user_id,
                             user_name: response.user_name,
                             created_at: response.created_at,
-                            isPublic: isPublic
+                            isPublic: isPublic,
+                            latitude: response.latitude,
+                            longitude: response.longitude
                         )
                         self.dateIdeaResponse = response
                         self.dateIdea = response.summary
@@ -331,7 +333,7 @@ class DateIdeaViewModel: ObservableObject {
     }
 }
 
-struct VideoMetadata: Codable, Equatable {
+struct VideoMetadata: Codable, Equatable, Hashable {
     let ratio_width: Int
     let ratio_height: Int
     let author_handle: String?
@@ -398,7 +400,7 @@ struct VideoMetadata: Codable, Equatable {
     var isLandscape: Bool { ratio_width > ratio_height }
 }
 
-struct DateIdeaResponse: Codable, Identifiable, Equatable {
+struct DateIdeaResponse: Codable, Identifiable, Equatable, Hashable {
     let id: String
     var summary: DateIdea
     let title: String
@@ -412,19 +414,21 @@ struct DateIdeaResponse: Codable, Identifiable, Equatable {
     let user_name: String?
     let created_at: Float?
     let isPublic: Bool
-    
+    let latitude: Double?
+    let longitude: Double?
+
     /// Returns the CloudFront CDN URL for the video
     var cloudFrontVideoURL: String {
         guard let video_url = video_url else { return "" }
         return URLHelpers.convertToCloudFrontURL(video_url)
     }
-    
+
     func toGroupIdea() -> GroupIdea {
-        return GroupIdea(id: id, dateIdea: summary, videoUrl: cloudFrontVideoURL, originalSourceUrl: original_source_url, thumbnailB64: thumbnail_b64, videoMetadata: videoMetadata, addedBy: "me", addedAt: Date())
+        return GroupIdea(id: id, dateIdea: summary, videoUrl: cloudFrontVideoURL, originalSourceUrl: original_source_url, thumbnailB64: thumbnail_b64, videoMetadata: videoMetadata, addedBy: "me", addedAt: Date(), latitude: latitude, longitude: longitude)
     }
-    
+
     static func fromGroupIdea(_ idea: GroupIdea) -> DateIdeaResponse {
-        return DateIdeaResponse(id: idea.id, summary: idea.dateIdea, title: idea.dateIdea.title, description: idea.dateIdea.summary, thumbnail_b64: idea.thumbnailB64, thumbnail_url: nil, video_url: idea.cloudFrontVideoURL, videoMetadata: idea.videoMetadata, original_source_url: idea.originalSourceUrl, user_id: idea.addedBy, user_name: nil, created_at: Float(idea.addedAt.timeIntervalSince1970), isPublic: false)
+        return DateIdeaResponse(id: idea.id, summary: idea.dateIdea, title: idea.dateIdea.title, description: idea.dateIdea.summary, thumbnail_b64: idea.thumbnailB64, thumbnail_url: nil, video_url: idea.cloudFrontVideoURL, videoMetadata: idea.videoMetadata, original_source_url: idea.originalSourceUrl, user_id: idea.addedBy, user_name: nil, created_at: Float(idea.addedAt.timeIntervalSince1970), isPublic: false, latitude: idea.latitude, longitude: idea.longitude)
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -438,8 +442,10 @@ struct DateIdeaResponse: Codable, Identifiable, Equatable {
         case user_name = "user_name"
         case created_at = "created_at"
         case isPublic = "public"
+        case latitude
+        case longitude
     }
-    
+
     // MARK: - Equatable Implementation
     static func == (lhs: DateIdeaResponse, rhs: DateIdeaResponse) -> Bool {
         return lhs.id == rhs.id &&
@@ -454,6 +460,12 @@ struct DateIdeaResponse: Codable, Identifiable, Equatable {
         // Note: We're not comparing summary and videoMetadata for performance reasons
         // since they're complex objects. The ID and other fields should be sufficient
         // to detect meaningful changes for onChange purposes.
+    }
+
+    // MARK: - Hashable Implementation
+    func hash(into hasher: inout Hasher) {
+        // Use the unique ID for hashing
+        hasher.combine(id)
     }
 }
 

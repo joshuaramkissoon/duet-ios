@@ -96,7 +96,9 @@ class ActivityHistoryViewModel: ObservableObject {
                 user_id: updatedActivity.user_id,
                 user_name: updatedActivity.user_name,
                 created_at: updatedActivity.created_at,
-                isPublic: isPublic
+                isPublic: isPublic,
+                latitude: updatedActivity.latitude,
+                longitude: updatedActivity.longitude
             )
             activities[index] = updatedActivity
             print("🔄 ActivityHistoryViewModel: Updated visibility for idea \(ideaId): \(isPublic ? "Public" : "Private")")
@@ -118,7 +120,9 @@ class ActivityHistoryViewModel: ObservableObject {
                 user_id: updatedActivity.user_id,
                 user_name: updatedActivity.user_name,
                 created_at: updatedActivity.created_at,
-                isPublic: isPublic
+                isPublic: isPublic,
+                latitude: updatedActivity.latitude,
+                longitude: updatedActivity.longitude
             )
             searchResults[searchIndex] = updatedActivity
         }

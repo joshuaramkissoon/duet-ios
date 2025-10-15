@@ -186,7 +186,7 @@ struct ShareToGroupView_Previews: PreviewProvider {
     static var previews: some View {
         
         ShareToGroupView(
-            idea: DateIdeaResponse(id: "id", summary: dateIdea, title: dateIdea.title, description: dateIdea.summary, thumbnail_b64: nil, thumbnail_url: nil, video_url: nil, videoMetadata: nil, original_source_url: nil, user_id: nil, user_name: nil, created_at: nil, isPublic: false),
+            idea: DateIdeaResponse(id: "id", summary: dateIdea, title: dateIdea.title, description: dateIdea.summary, thumbnail_b64: nil, thumbnail_url: nil, video_url: nil, videoMetadata: nil, original_source_url: nil, user_id: nil, user_name: nil, created_at: nil, isPublic: false, latitude: nil, longitude: nil),
             isPresented: $showing,
             toastManager: ToastManager()
         )

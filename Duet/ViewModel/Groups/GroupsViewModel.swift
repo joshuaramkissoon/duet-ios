@@ -38,7 +38,9 @@ struct GroupIdea: Identifiable, Codable {
     let videoMetadata: VideoMetadata?
     let addedBy: String
     let addedAt: Date
-    
+    let latitude: Double?
+    let longitude: Double?
+
     /// Returns the CloudFront CDN URL for the video
     var cloudFrontVideoURL: String {
         return URLHelpers.convertToCloudFrontURL(videoUrl)
@@ -250,7 +252,9 @@ class GroupsViewModel: ObservableObject {
             thumbnailB64: idea.thumbnail_b64,
             videoMetadata: idea.videoMetadata,
             addedBy: uid,
-            addedAt: Date()
+            addedAt: Date(),
+            latitude: idea.latitude,
+            longitude: idea.longitude
         )
 
         do {

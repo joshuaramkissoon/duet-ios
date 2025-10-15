@@ -8,7 +8,7 @@
 import Foundation
 import UIKit
 
-struct ItineraryItem: Identifiable, Codable {
+struct ItineraryItem: Identifiable, Codable, Hashable {
     var id: String = UUID().uuidString
     var time: String
     var title: String
@@ -16,32 +16,58 @@ struct ItineraryItem: Identifiable, Codable {
     var duration: String?
     var location: String?
     var notes: String?
-    
+
     // CodingKeys to handle the id that's not in JSON
     private enum CodingKeys: String, CodingKey {
         case time, title, activity, duration, location, notes
     }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+
+    static func == (lhs: ItineraryItem, rhs: ItineraryItem) -> Bool {
+        return lhs.id == rhs.id
+    }
 }
 
-struct Activity: Identifiable, Codable {
+struct Activity: Identifiable, Codable, Hashable {
     var id: String = UUID().uuidString
     let title: String
     let icon: String
-    
+
     // CodingKeys to handle the id that's not in JSON
     private enum CodingKeys: String, CodingKey {
         case title, icon
     }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(title)
+        hasher.combine(icon)
+    }
+
+    static func == (lhs: Activity, rhs: Activity) -> Bool {
+        return lhs.title == rhs.title && lhs.icon == rhs.icon
+    }
 }
 
-struct Tag: Identifiable, Codable {
+struct Tag: Identifiable, Codable, Hashable {
     var id: String = UUID().uuidString
     let title: String
     let icon: String
-    
+
     // CodingKeys to handle the id that's not in JSON
     private enum CodingKeys: String, CodingKey {
         case title, icon
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(title)
+        hasher.combine(icon)
+    }
+
+    static func == (lhs: Tag, rhs: Tag) -> Bool {
+        return lhs.title == rhs.title && lhs.icon == rhs.icon
     }
 }
 
@@ -98,14 +124,14 @@ struct PaginatedFeedResponse: Decodable {
     }
 }
 
-enum ContentType: String, Codable {
+enum ContentType: String, Codable, Hashable {
     case recipe = "recipe"
     case dateIdea = "date_idea"
     case activity = "activity"
     case travel = "travel"
 }
 
-struct RecipeMetadata: Codable {
+struct RecipeMetadata: Codable, Hashable {
     let cuisine_type: String?
     let difficulty_level: String?
     let servings: String?
@@ -115,7 +141,7 @@ struct RecipeMetadata: Codable {
     let instructions: [String]?
 }
 
-struct DateIdea: Identifiable, Codable {
+struct DateIdea: Identifiable, Codable, Hashable {
     var id: String = UUID().uuidString
     let title: String
     let summary: String
@@ -187,9 +213,17 @@ struct DateIdea: Identifiable, Codable {
         self.suggested_itinerary = suggested_itinerary
         self.recipe_metadata = recipe_metadata
     }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+
+    static func == (lhs: DateIdea, rhs: DateIdea) -> Bool {
+        return lhs.id == rhs.id
+    }
 }
 
-enum Season: String, Codable {
+enum Season: String, Codable, Hashable {
     case spring
     case summer
     case autumn
@@ -212,7 +246,7 @@ enum Season: String, Codable {
     }
 }
 
-enum CostLevel: String, Codable {
+enum CostLevel: String, Codable, Hashable {
     case low
     case medium
     case high

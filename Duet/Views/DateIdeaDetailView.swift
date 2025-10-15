@@ -311,7 +311,9 @@ struct DateIdeaDetailView: View {
                             user_id: updatedResponse.user_id,
                             user_name: updatedResponse.user_name,
                             created_at: updatedResponse.created_at,
-                            isPublic: isPublic
+                            isPublic: isPublic,
+                            latitude: updatedResponse.latitude,
+                            longitude: updatedResponse.longitude
                         )
                         viewModel.dateIdeaResponse = updatedResponse
                         viewModel.dateIdea = updatedResponse.summary
@@ -751,5 +753,5 @@ struct InfoItem: View {
     )
     
     // Show recipe example
-    DateIdeaDetailView(dateIdea: DateIdeaResponse(id: "recipe-id", summary: mockRecipeIdea, title: mockRecipeIdea.title, description: mockRecipeIdea.sales_pitch, thumbnail_b64: nil, thumbnail_url: nil, video_url: nil, videoMetadata: nil, original_source_url: nil, user_id: nil, user_name: nil, created_at: nil, isPublic: false), viewModel: DateIdeaViewModel(toast: ToastManager()))
+    DateIdeaDetailView(dateIdea: DateIdeaResponse(id: "recipe-id", summary: mockRecipeIdea, title: mockRecipeIdea.title, description: mockRecipeIdea.sales_pitch, thumbnail_b64: nil, thumbnail_url: nil, video_url: nil, videoMetadata: nil, original_source_url: nil, user_id: nil, user_name: nil, created_at: nil, isPublic: false, latitude: nil, longitude: nil), viewModel: DateIdeaViewModel(toast: ToastManager()))
 }

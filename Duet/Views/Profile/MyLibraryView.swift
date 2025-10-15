@@ -164,7 +164,9 @@ struct MyLibraryView: View {
                     user_id: updatedActivity.user_id,
                     user_name: updatedActivity.user_name,
                     created_at: updatedActivity.created_at,
-                    isPublic: isPublic
+                    isPublic: isPublic,
+                latitude: updatedActivity.latitude,
+                longitude: updatedActivity.longitude
                 )
                 self.selectedActivity = updatedActivity
                 print("🔄 MyLibraryView: Updated selectedActivity visibility for idea \(ideaId): \(isPublic ? "Public" : "Private")")

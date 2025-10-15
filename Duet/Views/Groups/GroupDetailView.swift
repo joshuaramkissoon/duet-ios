@@ -569,7 +569,10 @@ final class MockGroupDetailViewModel: GroupDetailViewModel {
             original_source_url: nil,
             user_id: nil,
             user_name: nil,
-            created_at: nil, isPublic: false
+            created_at: nil,
+            isPublic: false,
+            latitude: nil,
+            longitude: nil
         )
         self.ideas = [sampleIdea.toGroupIdea()]
         self.inviteLink = URL(string: "duet://join?groupId=mock-group")
